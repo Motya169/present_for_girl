@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff85a2;
+            --dark-pink: #f75c7e;
+            --soft-white: #fff5f7;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--soft-white);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        
+        .petals {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1490750967868-88aa3386c946?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--dark-pink);
+            margin-bottom: 10px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .heart {
+            color: var(--pink);
+            font-size: 2rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .wish-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            background-color: var(--pink);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 30px;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-pink);
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        max-width: 600px {
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="petals" id="petals"></div>
+
+    <header>
+        <h1>С праздником Весны!</h1>
+        <div class="heart">❤</div>
+    </header>
+
+    <div class="container">
+        <div class="wish-card">
+            <h2 style="font-family: 'Playfair Display'; color: var(--dark-pink);">Самой чудесной</h2>
+            <p>Да, хоть мы с тобой всего лишь друзья и ничего более, но такое я обязан был сделать</p>
+            <p>Я подготовил этот маленький цифровой уголок специально для тебя котён, как посмотришь скажи свою реакцию.</p>
+            
+            <button class="btn" onclick="showSurprise()">Нажми для сюрприза</button>
+            <p id="surprise-text" style="display:none; margin-top:20px; font-weight:bold; color: var(--dark-pink);">Ты — лучшее, что случилось в этом году! ✨</p>
+        </div>
+    </div>
+    
+    <script>
+
+function showSurprise() {
+            document.getElementById('surprise-text').style.display = 'block';
+            alert('Сегодня последний день когда я скажу это, ещё с того времени я тебя люблю, но больше не буду пытаться что то сделать, подумай что нужно тебе и дай ответ, но не торопись🌸');
+        }
+
+        
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.innerHTML = '🌸';
+            petal.style.position = 'fixed';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.top = '-20px';
+            petal.style.fontSize = Math.random() * 20 + 10 + 'px';
+            petal.style.opacity = Math.random();
+            petal.style.zIndex = '10';
+            petal.style.transition = 'transform 5s linear, top 5s linear';
+            
+            document.getElementById('petals').appendChild(petal);
+
+            setTimeout(() => {
+                petal.style.top = '100vh';
+                petal.style.transform = `rotate(${Math.random() * 360}deg) translateX(${Math.random() * 100}px)`;
+            }, 100);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 6000);
+        }
+
+        setInterval(createPetal, 300);
+    </script>
+</body>
+</html>
